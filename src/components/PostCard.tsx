@@ -143,6 +143,7 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
                             <span>{post.comments.length}</span>
                         </Button>
                     </div>
+
                     {/* comments sect */}
                     {showComments && (
                         <div className="space-y-4 pt-4 border-t">
