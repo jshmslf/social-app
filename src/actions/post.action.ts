@@ -4,11 +4,13 @@ import prisma from "@/lib/prisma";
 import { getDbUserId } from "./user.action"
 import { revalidatePath } from "next/cache";
 
-export async function createPost(content: string, image: string) {
+export async function createPost(content: string, image: string): Promise<{ success: boolean; post?: any; error?: string }> {
     try {
         const userId = await getDbUserId();
 
-        if (!userId) return;
+        if (!userId) {
+            return { success: false, error: "User not found" };
+        };
 
         const post = await prisma.post.create({
             data: {
