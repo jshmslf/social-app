@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import NavBar from "@/components/navbar";
 import Sidebar from "@/components/Sidebar";
 import { Toaster } from "react-hot-toast";
+import { Analytics } from '@vercel/analytics/react';
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -47,6 +48,7 @@ export default function RootLayout({
                     <div className="lg:col-span-9">{children}</div>
                   </div>
                 </div>
+                <Analytics />
               </main>
             </div>
             <Toaster />
